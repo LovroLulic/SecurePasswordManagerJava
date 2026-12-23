@@ -25,8 +25,8 @@ If you forget the master password, there's no way to get your data back.
 You need Java 25 and Maven.
 
 ```bash
-git clone https://github.com/LovroLulic/SecurePasswordManager.git
-cd SecurePasswordManager
+git clone https://github.com/LovroLulic/SecurePasswordManagerJava.git
+cd SecurePasswordManagerJava/SecurePasswordManager
 mvn compile exec:java -Dexec.mainClass=org.passmanager.Main
 ```
 
