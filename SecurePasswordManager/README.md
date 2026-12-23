@@ -1,41 +1,28 @@
 # Secure Password Manager
 
-Konzolna Java aplikacija za spremanje lozinki na vlastitom računalu. Podaci se kriptiraju ključem izvedenim iz master lozinke.
+A console password manager I'm building in Java to learn more about encryption and backend.
+Still a work in progress, so don't keep your real passwords in it.
 
-> **Status:** u razvoju. Projekt je napravljen za učenje i nije namijenjen čuvanju stvarnih lozinki.
+## What it does
 
-## Mogućnosti
+- master password login (3 tries)
+- add, view, edit and delete credentials
+- search by website or username
+- generates random 30 character passwords
+- no duplicates
+- saves everything to an encrypted file
+- encrypted backup
 
-- Prijava master lozinkom (najmanje 8 znakova, najviše 3 pokušaja)
-- Dodavanje, pregled, uređivanje i brisanje podataka za prijavu
-- Pretraživanje po web stranici ili korisničkom imenu, i po dijelu naziva
-- Generator nasumičnih lozinki od 30 znakova
-- Sprječavanje duplikata (ista stranica i korisničko ime)
-- Kriptirana sigurnosna kopija
+## How it works
 
-## Sigurnost
+The AES key is made from your master password and a random salt, using PBKDF2 with 600,000 iterations.
+All credentials are turned into JSON and encrypted with AES-256-GCM before they're saved. Every save uses a new IV.
 
-| Dio | Rješenje |
-| --- | --- |
-| Izvođenje ključa | PBKDF2 (HMAC-SHA256), 600 000 iteracija |
-| Salt | 16 nasumičnih bajtova |
-| Enkripcija | AES-256 u GCM načinu rada |
-| IV | 12 nasumičnih bajtova, novi pri svakom spremanju |
-| Nasumične vrijednosti | `SecureRandom` |
+If you forget the master password, there's no way to get your data back.
 
-Pri prijavi se iz master lozinke i salta izvodi AES ključ. Popis lozinki pretvara se u JSON i cijeli kriptira prije zapisivanja na disk. GCM uz tajnost provjerava i jesu li podaci mijenjani, pa se oštećena ili izmijenjena datoteka ne može otvoriti.
+## Run it
 
-Master lozinka se nigdje ne sprema u čitljivom obliku. Ako se zaboravi, podaci se ne mogu vratiti.
-
-## Tehnologije
-
-- Java 25
-- Maven
-- [org.json](https://github.com/stleary/JSON-java)
-
-## Pokretanje
-
-Potrebni su JDK 25 i Maven.
+You need Java 25 and Maven.
 
 ```bash
 git clone https://github.com/LovroLulic/SecurePasswordManager.git
@@ -43,29 +30,14 @@ cd SecurePasswordManager
 mvn compile exec:java -Dexec.mainClass=org.passmanager.Main
 ```
 
-Projekt se može otvoriti i u IntelliJ IDEA te pokrenuti preko klase `Main`. Pri prvom pokretanju aplikacija traži izradu master lozinke.
+Or just open it in IntelliJ and run `Main`.
+The first time you run it, it asks you to create a master password.
 
-## Struktura
+## TODO
 
-```text
-src/main/java
-├── org/passmanager/Main.java           izbornik i prijava
-├── Entity/Credentials.java             podaci za jednu prijavu
-├── Generator/PasswordGenerator.java    generiranje lozinki
-└── Manager
-    ├── EncryptionManager.java          PBKDF2 i AES-GCM
-    ├── FileManager.java                spremanje, učitavanje i backup
-    ├── MasterPasswordManager.java      izrada i provjera master lozinke
-    └── PasswordManager.java            rad s popisom lozinki
-```
-
-## U planu
-
-- [ ] Grafičko sučelje
-- [ ] Baza podataka
-- [ ] Skrivanje lozinki i kopiranje u međuspremnik
-- [ ] Provjera jačine lozinke
-
-## Autor
-
-Lovro Lulić, student programskog inženjerstva na TVZ-u
+- [ ] fix loading backups
+- [ ] store the master password check separately from the AES key
+- [ ] GUI
+- [ ] database
+- [ ] hide passwords and copy to clipboard
+- [ ] password strength checker
