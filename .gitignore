@@ -1,0 +1,7 @@
+passwords.json
+master.hash
+salt.bin
+backup.dat
+target/
+.idea/
+*.iml
